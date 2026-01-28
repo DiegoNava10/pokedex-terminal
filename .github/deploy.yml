@@ -1,0 +1,25 @@
+name: Deploy Pokedex
+
+on:
+  push:
+    branches: [ main ] # Se activa al subir cambios a la rama main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: write
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Install and Build 🏗️
+        run: |
+          npm install
+          npm run build
+
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist # Carpeta donde Vite genera el proyecto listo
+          branch: gh-pages # Rama donde se publicará el sitio
